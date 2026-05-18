@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoulQuest — Roadmap Completo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0A14;
+    --bg2: #11111E;
+    --bg3: #181828;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #E8E6FF;
+    --text2: #9896B8;
+    --text3: #5C5A7A;
+    --gold: #C9A84C;
+    --gold2: #E8C96A;
+    --purple: #7B68EE;
+    --purple2: #A594FF;
+    --green: #2ECC71;
+    --red: #E74C3C;
+    --shadow-blue: #4A6FA5;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* BACKGROUND TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 10%, rgba(123,104,238,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 80% 80%, rgba(201,168,76,0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .logo-rune {
+    font-size: 48px;
+    margin-bottom: 16px;
+    display: block;
+    filter: drop-shadow(0 0 20px rgba(201,168,76,0.4));
+  }
+  .header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 36px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 50%, var(--purple2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+  .header p {
+    color: var(--text2);
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* GLOBAL PROGRESS */
+  .global-progress {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .gp-icon { font-size: 20px; flex-shrink: 0; }
+  .gp-info { flex: 1; }
+  .gp-title { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text2); margin-bottom: 6px; }
+  .gp-track { height: 6px; background: var(--bg3); border-radius: 3px; overflow: hidden; }
+  .gp-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold2) 100%);
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .gp-count { font-family: 'Cinzel', serif; font-size: 20px; font-weight: 600; color: var(--gold); min-width: 80px; text-align: right; }
+
+  /* PHASE TABS */
+  .phase-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+  .phase-tab {
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--border2);
+    color: var(--text2);
+    background: transparent;
+    transition: all 0.18s;
+    letter-spacing: 0.03em;
+    font-family: 'Inter', sans-serif;
+  }
+  .phase-tab:hover { background: var(--bg3); color: var(--text); }
+  .phase-tab.active { background: var(--gold); color: #0A0A14; border-color: transparent; font-weight: 600; }
+
+  /* WEEK CARDS */
+  .week-grid { display: flex; flex-direction: column; gap: 10px; }
+
+  .week-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .week-card:hover { border-color: var(--border2); }
+  .week-card.open { border-color: rgba(201,168,76,0.2); }
+
+  .week-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .week-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    flex-shrink: 0;
+  }
+  .ph0 { background: rgba(201,168,76,0.12); color: var(--gold); border: 1px solid rgba(201,168,76,0.2); }
+  .ph1 { background: rgba(123,104,238,0.12); color: var(--purple2); border: 1px solid rgba(123,104,238,0.2); }
+  .ph2 { background: rgba(46,204,113,0.1); color: #4EE88A; border: 1px solid rgba(46,204,113,0.2); }
+  .ph3 { background: rgba(231,76,60,0.1); color: #FF8A7A; border: 1px solid rgba(231,76,60,0.2); }
+
+  .week-info { flex: 1; min-width: 0; }
+  .week-title { font-size: 14px; font-weight: 600; color: var(--text); }
+  .week-subtitle { font-size: 12px; color: var(--text2); margin-top: 1px; }
+
+  .week-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .week-count { font-size: 11px; color: var(--text3); }
+  .mini-bar {
+    width: 52px;
+    height: 3px;
+    background: var(--bg3);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .mini-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  .chevron {
+    color: var(--text3);
+    font-size: 18px;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  .week-card.open .chevron { transform: rotate(180deg); }
+
+  .week-body {
+    display: none;
+    border-top: 1px solid var(--border);
+    padding: 20px;
+  }
+  .week-card.open .week-body { display: block; }
+
+  /* TASKS */
+  .task-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+
+  .task {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .task-check {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1.5px solid var(--border2);
+    flex-shrink: 0;
+    margin-top: 2px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    background: transparent;
+  }
+  .task-check:hover { border-color: var(--gold); }
+  .task-check.checked {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+  .task-check.checked::after {
+    content: '';
+    width: 9px;
+    height: 6px;
+    border-left: 2px solid #0A0A14;
+    border-bottom: 2px solid #0A0A14;
+    transform: rotate(-45deg) translateY(-1px);
+  }
+  .task-text {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.55;
+    flex: 1;
+  }
+  .task-text.done-text {
+    text-decoration: line-through;
+    color: var(--text3);
+  }
+
+  .task-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 8px;
+    margin-left: 8px;
+    vertical-align: middle;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .tag-code { background: rgba(74,111,165,0.2); color: #7EB3FF; }
+  .tag-design { background: rgba(165,148,255,0.15); color: var(--purple2); }
+  .tag-content { background: rgba(46,204,113,0.12); color: #4EE88A; }
+  .tag-biz { background: rgba(201,168,76,0.12); color: var(--gold); }
+  .tag-ops { background: rgba(255,255,255,0.06); color: var(--text2); }
+
+  /* NOTE BOX */
+  .note-box {
+    background: rgba(201,168,76,0.05);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+  }
+  .note-box p { font-size: 12px; color: var(--text2); line-height: 1.65; }
+  .note-box strong { color: var(--gold); font-weight: 600; }
+
+  /* PHASE DIVIDERS */
+  .phase-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0 16px;
+  }
+  .phase-divider-line { flex: 1; height: 1px; background: var(--border); }
+  .phase-divider-label {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .pdl-0 { background: rgba(201,168,76,0.08); color: var(--gold); border: 1px solid rgba(201,168,76,0.2); }
+  .pdl-1 { background: rgba(123,104,238,0.08); color: var(--purple2); border: 1px solid rgba(123,104,238,0.2); }
+  .pdl-2 { background: rgba(46,204,113,0.08); color: #4EE88A; border: 1px solid rgba(46,204,113,0.2); }
+  .pdl-3 { background: rgba(231,76,60,0.08); color: #FF8A7A; border: 1px solid rgba(231,76,60,0.2); }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    color: var(--text3);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <span class="logo-rune">🗡️</span>
+    <h1>SOULQUEST</h1>
+    <p>Roadmap de construcción · 16 semanas · 2 personas · desde cero</p>
+  </div>
+
+  <div class="global-progress">
+    <span class="gp-icon">⚡</span>
+    <div class="gp-info">
+      <div class="gp-title">Progreso global del proyecto</div>
+      <div class="gp-track"><div class="gp-fill" id="gp-fill"></div></div>
+    </div>
+    <div class="gp-count" id="gp-count">0%</div>
+  </div>
+
+  <div class="phase-tabs">
+    <button class="phase-tab active" onclick="filterPhase('all')">Todo el roadmap</button>
+    <button class="phase-tab" onclick="filterPhase('0')">⚙️ Fase 0 — Fundamentos</button>
+    <button class="phase-tab" onclick="filterPhase('1')">⚔️ Fase 1 — Core</button>
+    <button class="phase-tab" onclick="filterPhase('2')">✨ Fase 2 — Polish</button>
+    <button class="phase-tab" onclick="filterPhase('3')">🚀 Fase 3 — Lanzamiento</button>
+  </div>
+
+  <div class="week-grid" id="week-grid"></div>
+
+  <div class="footer">
+    SOULQUEST · Tu vida es el videojuego más importante que jugarás
+  </div>
+</div>
+
+<script>
+const weeks = [
+  {
+    phase: '0', num: 'Semana 1', title: 'Definición y estructura',
+    subtitle: 'Sin código. Solo pensar y documentar.',
+    tasks: [
+      { text: 'Crear cuenta en Notion — será tu GDD (Game Design Document)', tag: 'ops' },
+      { text: 'Escribir en Notion: los 5 atributos del personaje (Fe, Fuerza, Sabiduría, Compasión, Identidad) y cómo cada hábito los afecta', tag: 'content' },
+      { text: 'Definir los primeros 8 hábitos rastreables del MVP con sus efectos exactos en los atributos', tag: 'content' },
+      { text: 'Escribir el primer arco narrativo: 20 días de misiones diarias (solo textos, sin código)', tag: 'content' },
+      { text: 'Definir las 3 clases de personaje iniciales (ej: Guerrero, Vidente, Sanador) con sus bonos de atributo únicos', tag: 'content' },
+      { text: 'Crear cuenta en GitHub → crear repositorio público llamado "soulquest"', tag: 'ops' },
+      { text: 'Crear cuenta en Supabase (supabase.com) — plan Free es suficiente para el MVP', tag: 'ops' },
+      { text: 'Crear cuenta en Expo (expo.dev) — plan Free', tag: 'ops' },
+      { text: 'Solicitar acceso a Claude API en console.anthropic.com — cargar $20 de crédito inicial', tag: 'ops' },
+      { text: 'Reunión de 1h con tu compañero: asignar roles fijos (Dev Mobile vs Backend/Diseño/Contenido)', tag: 'biz' },
+    ],
+    note: 'Entregable de la semana: Documento Notion con el GDD base (mínimo 3 páginas) y todas las cuentas creadas. Si no tienes esto, NO puedes empezar la semana 2.'
+  },
+  {
+    phase: '0', num: 'Semana 2', title: 'Diseño UI y primer ilustrador',
+    subtitle: 'Figma + búsqueda de arte del personaje.',
+    tasks: [
+      { text: 'Instalar Figma (gratuito) y crear proyecto "SoulQuest Design"', tag: 'design' },
+      { text: 'Definir paleta de colores: fondo #0D0D1A, acento dorado #C9A84C, verde espiritual #2ECC71. Crear los estilos en Figma.', tag: 'design' },
+      { text: 'Diseñar pantalla 1: Splash / Onboarding paso 1 — "Tu alma tiene una historia"', tag: 'design' },
+      { text: 'Diseñar pantalla 2: Selección de clase de personaje (3 opciones con nombre y descripción)', tag: 'design' },
+      { text: 'Diseñar pantalla 3: Home / Dashboard — avatar del personaje + barras de atributos + misión del día', tag: 'design' },
+      { text: 'Diseñar pantalla 4: Log diario de hábitos — lista de hábitos del día con estado completado/pendiente', tag: 'design' },
+      { text: 'Diseñar pantalla 5: Perfil del personaje — estadísticas, streaks, historia desbloqueada', tag: 'design' },
+      { text: 'Diseñar pantalla 6: Guilda básica — miembros, actividad reciente, estado sombra/luz de cada uno', tag: 'design' },
+      { text: 'Buscar 5 ilustradores en Workana Perú — buscar "concept art" o "character design" o "ilustración 2D"', tag: 'biz' },
+      { text: 'Enviar brief a 3 ilustradores: personaje base masculino y femenino en 3 estados (normal, sombra, brillo). Presupuesto: S/500–900.', tag: 'biz' },
+    ],
+    note: 'No necesitas pantallas perfectas. Necesitas mockups que expliquen la visión. El ilustrador necesita el brief esta semana para empezar a trabajar en paralelo.'
+  },
+  {
+    phase: '1', num: 'Semana 3', title: 'Setup técnico completo',
+    subtitle: 'El proyecto arranca. React Native + Supabase configurados.',
+    tasks: [
+      { text: 'Instalar Node.js LTS desde nodejs.org si no lo tienes instalado', tag: 'code' },
+      { text: 'Ejecutar en terminal: npx create-expo-app@latest soulquest --template blank-typescript', tag: 'code' },
+      { text: 'Instalar dependencias base: npx expo install expo-router react-native-safe-area-context react-native-screens', tag: 'code' },
+      { text: 'Configurar Expo Router: crear carpeta app/ con _layout.tsx y las rutas base (auth, game)', tag: 'code' },
+      { text: 'En Supabase: crear proyecto "soulquest-prod" → copiar la URL y la anon key al archivo .env', tag: 'code' },
+      { text: 'Instalar y configurar Supabase client: npm install @supabase/supabase-js → crear lib/supabase.ts', tag: 'code' },
+      { text: 'Crear las primeras tablas en Supabase SQL Editor: users, characters, habits, habit_logs, streaks', tag: 'code' },
+      { text: 'Activar Row Level Security en todas las tablas en Supabase para que cada usuario solo vea sus datos', tag: 'code' },
+      { text: 'Testear que la app corre en tu celular físico con la app Expo Go (iOS o Android)', tag: 'ops' },
+      { text: 'Primer commit a GitHub con la estructura base: git add . && git commit -m "feat: proyecto base configurado"', tag: 'ops' },
+    ],
+    note: 'Al final de esta semana deben poder: correr la app en el celular, conectarse a Supabase y hacer un INSERT de prueba que aparezca en el dashboard. Sin esto no hay semana 4.'
+  },
+  {
+    phase: '1', num: 'Semana 4', title: 'Autenticación completa',
+    subtitle: 'Login, registro, onboarding de 3 pasos.',
+    tasks: [
+      { text: 'Crear pantalla app/(auth)/login.tsx: campos de email + contraseña con Supabase Auth', tag: 'code' },
+      { text: 'Crear pantalla app/(auth)/register.tsx: nombre + email + contraseña', tag: 'code' },
+      { text: 'Implementar "Continuar con Google" usando Supabase OAuth (documentación: supabase.com/docs/guides/auth/social-login/auth-google)', tag: 'code' },
+      { text: 'Crear flujo de onboarding: 3 pantallas — bienvenida → selección de clase → primer hábito a activar', tag: 'code' },
+      { text: 'Al completar onboarding: INSERT en tabla characters con clase elegida y atributos base en 10 puntos c/u', tag: 'code' },
+      { text: 'Implementar persistencia de sesión: si el usuario ya tiene sesión activa, ir directo al home sin login', tag: 'code' },
+      { text: 'Pantalla de recuperar contraseña — Supabase lo maneja con un email automático, solo crear el flujo en la app', tag: 'code' },
+      { text: 'Confirmar con el ilustrador contratado: ¿recibiste bocetos iniciales del personaje base?', tag: 'biz' },
+    ],
+    note: 'Entregable concreto: puedo registrarme, iniciar sesión, completar el onboarding de 3 pasos y ver mi personaje creado correctamente en la tabla de Supabase.'
+  },
+  {
+    phase: '1', num: 'Semana 5', title: 'Sistema de hábitos v1',
+    subtitle: 'El corazón mecánico del juego.',
+    tasks: [
+      { text: 'Crear pantalla app/(game)/home.tsx: mostrar nombre del personaje, clase, nivel actual y lista de hábitos del día', tag: 'code' },
+      { text: 'Crear componente HabitItem.tsx: checkbox circular + nombre del hábito + ícono del atributo que mejora', tag: 'code' },
+      { text: 'Implementar lógica de "completar hábito": INSERT en habit_logs con user_id, habit_id, fecha actual y texto de reflexión', tag: 'code' },
+      { text: 'Modal de reflexión ReflectionModal.tsx: al marcar un hábito como completado, aparece 1 pregunta. Respuesta mínima de 10 palabras requerida para validar.', tag: 'code' },
+      { text: 'Calcular atributos del personaje dinámicamente según hábitos completados en los últimos 7 días (función en lib/gameLogic.ts)', tag: 'code' },
+      { text: 'Componente AttributeBar.tsx: barra visual con gradiente de color para cada atributo del personaje', tag: 'code' },
+      { text: 'Sistema de streaks: contar días consecutivos completados por hábito, guardar y actualizar en tabla streaks', tag: 'code' },
+      { text: 'Mostrar streak activo de cada hábito con contador de días en la pantalla home', tag: 'code' },
+      { text: 'COMPAÑERO DE CONTENIDO: Terminar los 20 días de misiones narrativas escritas en Notion esta semana', tag: 'content' },
+    ],
+    note: 'Esta es la semana más importante técnicamente. El sistema de hábitos + reflexión es la mecánica central. Tómate el tiempo de hacerlo bien — es lo que la gente va a usar todos los días.'
+  },
+  {
+    phase: '1', num: 'Semana 6', title: 'Estado de Sombra + Guilda base',
+    subtitle: 'La mecánica más diferenciadora de SoulQuest.',
+    tasks: [
+      { text: 'Crear tabla character_state en Supabase: user_id, state (normal/shadow/bright), shadow_start_date, missions_completed', tag: 'code' },
+      { text: 'Lógica de detección automática: si el usuario no completa ningún hábito en 2 días consecutivos → estado cambia a "shadow"', tag: 'code' },
+      { text: 'Cambio visual del personaje en estado sombra: overlay oscuro con opacidad 0.6 sobre el avatar, animación de entrada', tag: 'code' },
+      { text: 'Sistema "Semana de Regreso": al entrar en sombra, se generan 7 misiones específicas de restauración progresiva', tag: 'code' },
+      { text: 'Crear tablas guilds y guild_members en Supabase con los campos: id, name, description, invite_code, created_by', tag: 'code' },
+      { text: 'Flujo de guilda: pantalla para crear una guilda nueva o unirse a una existente con código de invitación de 6 caracteres', tag: 'code' },
+      { text: 'Badge visual en el avatar del miembro cuando está en estado sombra (visible para toda la guilda)', tag: 'code' },
+      { text: 'Recibir primer entregable del ilustrador: personaje base en estado normal (formato PNG transparente, mínimo 512x512px)', tag: 'biz' },
+    ],
+    note: 'El Estado de Sombra es lo que hace a SoulQuest diferente de cualquier otro tracker de hábitos. El feedback visual tiene que sentirse "pesado" y real, no solo un cambio de color.'
+  },
+  {
+    phase: '1', num: 'Semana 7', title: 'Integración con IA (Claude API)',
+    subtitle: 'Misiones generadas dinámicamente con narrativa real.',
+    tasks: [
+      { text: 'Crear lib/claude.ts: función fetchFromClaude() con fetch a api.anthropic.com/v1/messages usando tu API key', tag: 'code' },
+      { text: 'Diseñar el prompt maestro de generación de misión diaria: incluye nivel, atributos más débiles, estado actual, días activos y última reflexión escrita', tag: 'code' },
+      { text: 'Crear tabla daily_missions en Supabase para guardar la misión del día y no gastar tokens si ya fue generada hoy', tag: 'code' },
+      { text: 'Función generateDailyMission(): primero busca en DB si ya existe misión de hoy → si existe la devuelve → si no llama a Claude y guarda el resultado', tag: 'code' },
+      { text: 'Mostrar la misión en el home con 3 bloques: apertura narrativa (2 frases épicas) + hábito concreto del día + pregunta de reflexión de cierre', tag: 'code' },
+      { text: 'Función generateReflectionQuestion(): genera una pregunta contextual específica al hábito que acaba de completar', tag: 'code' },
+      { text: 'Test completo en la vida real: completar 3 hábitos distintos durante 3 días y verificar que la misión del 4to día es diferente y contextual', tag: 'code' },
+      { text: 'Implementar límite de llamadas: máximo 1 llamada a Claude por usuario por día para controlar costos', tag: 'code' },
+    ],
+    note: 'El prompt de Claude es tu "director narrativo invisible". Invierte 2-3 horas diseñando y refinando el prompt perfecto. La calidad de la misión diaria determina si la gente vuelve mañana.'
+  },
+  {
+    phase: '1', num: 'Semana 8', title: 'Guilda completa v1 + Notificaciones',
+    subtitle: 'La mecánica social que retiene a los usuarios.',
+    tasks: [
+      { text: 'Activar Supabase Realtime en el proyecto y suscribirse a cambios en la tabla guild_activity', tag: 'code' },
+      { text: 'Pantalla guild.tsx: lista de todos los miembros con avatar, estado actual (normal/shadow/bright) y streak actual', tag: 'code' },
+      { text: 'Feed de actividad en tiempo real: "Luis completó Oración — 7 días seguidos 🔥" aparece automáticamente sin recargar', tag: 'code' },
+      { text: 'Sistema de puntos de guilda: cada hábito completado por cualquier miembro acumula al marcador semanal del equipo', tag: 'code' },
+      { text: 'Configurar Expo Push Notifications: npm install expo-notifications → solicitar permisos al usuario en el onboarding', tag: 'code' },
+      { text: 'Notificación diaria a las 7am del usuario: "Tu misión del día te espera, [Nombre]" — personalizada y programada en el backend', tag: 'code' },
+      { text: 'Notificación a la guilda cuando un miembro entra en estado sombra: "[Nombre] entró en las sombras. ¿Quién va?" ', tag: 'code' },
+      { text: 'Tabla guild_activity para historial completo: guild_id, user_id, action_type, description, created_at', tag: 'code' },
+      { text: 'Integrar las ilustraciones del personaje recibidas: estados normal y sombra en la pantalla del home', tag: 'design' },
+    ],
+    note: 'Al final de la semana 8, tienes el MVP técnico completo: hábitos, personaje, IA generativa, guilda social y notificaciones. Todo funciona. A partir de aquí viene el polish.'
+  },
+  {
+    phase: '2', num: 'Semana 9', title: 'Narrativa y contenido completo',
+    subtitle: 'La historia que engancha desde el primer día.',
+    tasks: [
+      { text: 'Crear tabla story_chapters en Supabase con los primeros 20 capítulos escritos en Semana 1 (chapter_number, title, content, unlock_after_days)', tag: 'code' },
+      { text: 'Lógica de desbloqueo: el capítulo N se desbloquea automáticamente cuando el usuario tiene N días activos consecutivos', tag: 'code' },
+      { text: 'Pantalla de historia: lista visual de capítulos con estado (bloqueado 🔒 / disponible / leído ✓)', tag: 'code' },
+      { text: 'Vista de lectura del capítulo con tipografía Cinzel para títulos, Inter para cuerpo, fondo oscuro cinematic', tag: 'design' },
+      { text: 'Micro-animación de entrada al desbloquear un capítulo nuevo: efecto de luz dorada con vibración del teléfono', tag: 'code' },
+      { text: 'Implementar el micro-cliffhanger al final de cada misión diaria: una frase que hace querer volver mañana', tag: 'code' },
+      { text: 'COMPAÑERO DE CONTENIDO: Escribir capítulos 21–40 de la historia principal en Notion esta semana', tag: 'content' },
+      { text: 'Recibir del ilustrador: personaje en estado "brillo" — aspecto glorioso después de 7+ días de racha', tag: 'biz' },
+    ],
+    note: 'La historia es el pegamento emocional de todo el juego. Si la gente no siente que algo importante está pasando en la narrativa, SoulQuest se convierte en otro tracker de hábitos genérico.'
+  },
+  {
+    phase: '2', num: 'Semana 10', title: 'Animaciones y polish visual',
+    subtitle: 'La diferencia entre "funciona" y "se siente premium".',
+    tasks: [
+      { text: 'Instalar react-native-reanimated v3 y lottie-react-native para animaciones fluidas', tag: 'code' },
+      { text: 'Animación de subida de nivel: pantalla completa con efecto de partículas de luz dorada (duración 2.5s, luego vuelve al home)', tag: 'code' },
+      { text: 'Animación al completar hábito: pequeña explosión de partículas del color del atributo correspondiente', tag: 'code' },
+      { text: 'Animación de entrada en sombra: oscurecimiento progresivo del avatar en 1.5 segundos con sonido de eco', tag: 'code' },
+      { text: 'Animación de restauración: rayo de luz cuando completas la Semana de Regreso y el personaje vuelve a estado normal', tag: 'code' },
+      { text: 'Transiciones de navegación entre pantallas: todas suaves con Expo Router, sin saltos bruscos', tag: 'code' },
+      { text: 'Testear todas las pantallas en iPhone SE (pantalla pequeña) y iPhone 14 Pro Max (pantalla grande) — corregir diferencias', tag: 'code' },
+      { text: 'Importar fuente Cinzel de Google Fonts para todos los títulos narrativos del juego', tag: 'design' },
+      { text: 'Descargar 5 efectos de sonido en freesound.org: campana de nivel, magia al completar hábito, eco de sombra, victoria de racha', tag: 'design' },
+    ],
+    note: 'Las animaciones son lo que la gente captura en pantalla y comparte en redes. El momento de subir de nivel tiene que ser épico visualmente — es el "screenshot moment" de SoulQuest.'
+  },
+  {
+    phase: '2', num: 'Semana 11', title: 'Monetización y perfil completo',
+    subtitle: 'RevenueCat + pantalla de legado del personaje.',
+    tasks: [
+      { text: 'Instalar RevenueCat: npm install react-native-purchases y seguir la guía de setup para iOS y Android', tag: 'code' },
+      { text: 'Crear el producto de suscripción en App Store Connect: "Alma de Guerrero" — $4.99/mes y $39.99/año', tag: 'biz' },
+      { text: 'Crear el mismo producto en Google Play Console con los mismos precios', tag: 'biz' },
+      { text: 'Implementar paywall: los primeros 7 días de historia son gratuitos. Del capítulo 8 en adelante requiere suscripción activa.', tag: 'code' },
+      { text: 'Pantalla de perfil completa: avatar en estado actual, nombre, clase, nivel, árbol de atributos, racha más larga, total de hábitos completados', tag: 'code' },
+      { text: 'Pantalla "Mi Legado": árbol visual de todo lo construido — cada rama es una categoría de hábitos, crece según actividad real', tag: 'design' },
+      { text: 'Instalar PostHog: npm install posthog-react-native para analytics de comportamiento', tag: 'code' },
+      { text: 'Trackear estos 6 eventos clave en PostHog: habit_completed, chapter_unlocked, shadow_entered, guild_joined, level_up, subscription_started', tag: 'code' },
+    ],
+    note: 'El paywall aparece en el momento correcto: cuando el usuario ya ama al personaje y quiere saber qué pasa en la historia. Nunca en el día 1, siempre después de que ya hay inversión emocional.'
+  },
+  {
+    phase: '2', num: 'Semana 12', title: 'Beta cerrado con IACYM',
+    subtitle: '30-50 personas reales. La semana más valiosa del roadmap.',
+    tasks: [
+      { text: 'Generar build de TestFlight para iOS con EAS Build: eas build --platform ios --profile preview', tag: 'code' },
+      { text: 'Generar APK de prueba para Android: eas build --platform android --profile preview', tag: 'code' },
+      { text: 'Seleccionar 30-50 personas de IACYM que representen tu usuario objetivo real (18-30 años, con vida espiritual activa)', tag: 'biz' },
+      { text: 'Crear grupo de WhatsApp "SoulQuest Beta Testers" para recopilar feedback en tiempo real', tag: 'biz' },
+      { text: 'Sesión de onboarding presencial de 30 min: mostrar la visión, dar acceso, explicar qué feedback necesitas', tag: 'biz' },
+      { text: 'Medir durante 7 días completos: retención día 1 (meta: 60%), día 3 (meta: 45%), día 7 (meta: 30%)', tag: 'biz' },
+      { text: 'Hacer entrevistas de 15 min con al menos 5 usuarios: ¿qué confunde? ¿qué emociona? ¿en qué momento quisiste cerrar la app?', tag: 'biz' },
+      { text: 'Documentar los 10 bugs o fricciones más reportados en Notion → ordenarlos por frecuencia e impacto', tag: 'ops' },
+      { text: 'Corregir los 5 problemas más críticos que estén causando abandono en los primeros 3 días', tag: 'code' },
+    ],
+    note: 'El feedback de 30 personas reales vale más que 4 semanas de desarrollo sin usuarios. Escucha sin defender. Si algo que construiste con orgullo no funciona para los usuarios, hay que cambiarlo.'
+  },
+  {
+    phase: '2', num: 'Semana 13', title: 'Iteración post-beta y preparación',
+    subtitle: 'Consolidar lo aprendido. No agregar features nuevas.',
+    tasks: [
+      { text: 'Implementar los 5 cambios de mayor impacto detectados en la beta (solo los que más afectan retención)', tag: 'code' },
+      { text: 'Optimizar tiempo de carga del home a menos de 2 segundos desde que se abre la app', tag: 'code' },
+      { text: 'Mejorar el flujo de onboarding si fue el punto de mayor abandono en la beta (revisar métricas de PostHog)', tag: 'design' },
+      { text: 'Revisar y refinar el prompt de Claude si las misiones diarias no sonaban suficientemente épicas y personales', tag: 'content' },
+      { text: 'Crear landing page en carrd.co o framer.com: propuesta de valor + 3 screenshots + botón de descarga', tag: 'design' },
+      { text: 'Crear cuenta de Instagram @soulquestapp — publicar 3 posts teaser: "Algo viene. Tu alma tiene un destino."', tag: 'biz' },
+      { text: 'Preparar screenshots optimizados para App Store (6.7") y Google Play (16:9 y 9:16) — mostrar los momentos más épicos', tag: 'design' },
+      { text: 'Generar Privacy Policy y Terms of Service en privacypolicygenerator.info — agregar URL a las tiendas', tag: 'biz' },
+    ],
+    note: 'Resiste la tentación de agregar nuevas features esta semana. Una app sólida con 10 features vence siempre a una app inestable con 20. Consolida antes de expandir.'
+  },
+  {
+    phase: '3', num: 'Semana 14', title: 'Preparación para tiendas',
+    subtitle: 'Todo lo necesario para App Store y Google Play.',
+    tasks: [
+      { text: 'Crear el listing completo en App Store Connect: nombre "SoulQuest", subtítulo "Tu vida. Tu aventura.", descripción de 4000 caracteres, keywords de búsqueda', tag: 'biz' },
+      { text: 'Subir 6 screenshots a App Store en resolución 1290x2796px (iPhone 14 Pro Max) — capturar los mejores momentos visuales', tag: 'design' },
+      { text: 'Crear video preview de 15-30 segundos para App Store mostrando el flow completo del personaje', tag: 'design' },
+      { text: 'Crear el listing en Google Play Console con mismos assets adaptados a los requisitos de Android', tag: 'biz' },
+      { text: 'Generar build de PRODUCCIÓN con EAS: eas build --platform all --profile production (puede tardar 20-30 min)', tag: 'code' },
+      { text: 'Hacer prueba completa end-to-end como usuario nuevo: instalar → registrar → onboarding → 7 días completos de uso simulado', tag: 'ops' },
+      { text: 'Proteger el branch "main" en GitHub: Settings → Branches → Branch protection rules → require pull request review', tag: 'ops' },
+      { text: 'Submit a App Store Review — puede tardar 1-3 días hábiles. Revisar correo cada día para responder a cualquier rechazo.', tag: 'biz' },
+    ],
+    note: 'Apple puede rechazar la app. Motivos más comunes: Privacy Policy faltante, crash durante el review, o suscripción mal configurada en StoreKit. Revisa la guía de App Store Review Guidelines antes de submitir.'
+  },
+  {
+    phase: '3', num: 'Semana 15', title: '¡LANZAMIENTO! 🚀',
+    subtitle: 'El día que SoulQuest existe en el mundo real.',
+    tasks: [
+      { text: 'Confirmar aprobación de App Store y Google Play — publicar ambas versiones simultáneamente', tag: 'ops' },
+      { text: 'Organizar evento de lanzamiento presencial en IACYM — meta: 100 personas descargando y creando su personaje en vivo', tag: 'biz' },
+      { text: 'Publicar video de lanzamiento en Instagram y TikTok: "Así se ve tu alma esta semana" mostrando el personaje evolucionando', tag: 'biz' },
+      { text: 'Activar sistema de referido: invita a 3 amigos → desbloqueas 1 mes de acceso premium completamente gratis', tag: 'biz' },
+      { text: 'Enviar email a toda la lista de beta testers: "Ya está disponible para todos — eres de los primeros en el mundo"', tag: 'biz' },
+      { text: 'Contactar 3 podcasts o creadores de contenido cristiano para features o reviews (buscar en Spotify: podcasts cristianos en español)', tag: 'biz' },
+      { text: 'Monitorear métricas clave cada 24 horas durante los primeros 7 días post-lanzamiento en PostHog', tag: 'ops' },
+      { text: 'Responder personalmente cada reseña de App Store, comentario en redes y mensaje directo de usuario durante la primera semana', tag: 'biz' },
+    ],
+    note: 'El lanzamiento no es el fin — es el día 1 de la siguiente etapa. Tu meta de la semana 15 es concreta: 200 usuarios activos. No 2,000. Doscientas personas que amen el producto y vuelvan cada día.'
+  },
+  {
+    phase: '3', num: 'Semana 16', title: 'Post-lanzamiento y Roadmap V2',
+    subtitle: 'Medir, aprender y planear lo que sigue.',
+    tasks: [
+      { text: 'Revisar métricas completas de la primera semana: instalaciones totales, usuarios activos diarios, retención, conversión a pago, churn', tag: 'biz' },
+      { text: 'Corregir los bugs que aparecieron con usuarios reales de la producción (siempre hay bugs nuevos que la beta no encontró)', tag: 'code' },
+      { text: 'Entrevistar a los 10 usuarios más activos de la primera semana: ¿qué los hace volver cada día? ¿qué feature les falta más?', tag: 'biz' },
+      { text: 'Documentar el Roadmap V2 en Notion: nuevas features priorizadas, el siguiente Titán del Umbral, mejoras de la guilda', tag: 'content' },
+      { text: 'Planear el primer evento de comunidad online: "La Semana del Umbral" — reto de 7 días para toda la comunidad global', tag: 'biz' },
+      { text: 'Si tienes 200+ usuarios con 30%+ de retención en día 7: evaluar si buscar inversión ángel o seguir bootstrapped', tag: 'biz' },
+      { text: '🗡️ CELEBRAR. Construyeron algo real en 16 semanas desde cero. Eso es extraordinario.', tag: 'biz' },
+    ],
+    note: 'Si tienes 200 usuarios con 30%+ de retención en día 7, tienes Product-Market Fit embrionario real. Con esas métricas puedes hablar con inversores, aplicar a aceleradoras como Y Combinator o simplemente seguir creciendo orgánicamente.'
+  }
+];
+
+const phaseColors = { '0': 'ph0', '1': 'ph1', '2': 'ph2', '3': 'ph3' };
+const tagLabels = { code: 'Código', design: 'Diseño', content: 'Contenido', biz: 'Negocio', ops: 'Setup' };
+const phaseNames = { '0': '⚙️ Fase 0 — Fundamentos', '1': '⚔️ Fase 1 — Core', '2': '✨ Fase 2 — Polish', '3': '🚀 Fase 3 — Lanzamiento' };
+let currentFilter = 'all';
+let taskStates = {};
+
+function getTaskId(wi, ti) { return `t-${wi}-${ti}`; }
+function saveStates() { try { localStorage.setItem('sq_tasks_v2', JSON.stringify(taskStates)); } catch(e){} }
+function loadStates() { try { const s = localStorage.getItem('sq_tasks_v2'); if(s) taskStates = JSON.parse(s); } catch(e){} }
+
+function toggleTask(wi, ti) {
+  const id = getTaskId(wi, ti);
+  taskStates[id] = !taskStates[id];
+  saveStates();
+  const check = document.getElementById('chk-' + id);
+  const text = document.getElementById('txt-' + id);
+  if (check) check.classList.toggle('checked', !!taskStates[id]);
+  if (text) text.classList.toggle('done-text', !!taskStates[id]);
+  updateWeekProgress(wi);
+  updateGlobalProgress();
+}
+
+function updateWeekProgress(wi) {
+  const w = weeks[wi];
+  if (!w) return;
+  const done = w.tasks.filter((_, ti) => taskStates[getTaskId(wi, ti)]).length;
+  const pct = Math.round(done / w.tasks.length * 100);
+  const fill = document.getElementById('mf-' + wi);
+  const count = document.getElementById('mc-' + wi);
+  if (fill) fill.style.width = pct + '%';
+  if (count) count.textContent = done + '/' + w.tasks.length;
+}
+
+function updateGlobalProgress() {
+  let total = 0, done = 0;
+  weeks.forEach((w, wi) => {
+    w.tasks.forEach((_, ti) => { total++; if (taskStates[getTaskId(wi, ti)]) done++; });
+  });
+  const pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById('gp-fill').style.width = pct + '%';
+  document.getElementById('gp-count').textContent = pct + '%';
+}
+
+function toggleCard(wi) {
+  const card = document.getElementById('wc-' + wi);
+  if (card) card.classList.toggle('open');
+}
+
+function filterPhase(phase) {
+  currentFilter = phase;
+  document.querySelectorAll('.phase-tab').forEach((t, i) => {
+    const phases = ['all', '0', '1', '2', '3'];
+    t.classList.toggle('active', phases[i] === phase);
+  });
+  renderWeeks();
+}
+
+function renderWeeks() {
+  const grid = document.getElementById('week-grid');
+  grid.innerHTML = '';
+  let lastPhase = null;
+
+  weeks.forEach((w, wi) => {
+    if (currentFilter !== 'all' && w.phase !== currentFilter) return;
+
+    if (w.phase !== lastPhase) {
+      const div = document.createElement('div');
+      div.className = 'phase-divider';
+      div.innerHTML = `
+        <div class="phase-divider-line"></div>
+        <span class="phase-divider-label pdl-${w.phase}">${phaseNames[w.phase]}</span>
+        <div class="phase-divider-line"></div>
+      `;
+      grid.appendChild(div);
+      lastPhase = w.phase;
+    }
+
+    const done = w.tasks.filter((_, ti) => taskStates[getTaskId(wi, ti)]).length;
+    const pct = Math.round(done / w.tasks.length * 100);
+
+    const card = document.createElement('div');
+    card.className = 'week-card';
+    card.id = 'wc-' + wi;
+
+    card.innerHTML = `
+      <div class="week-header" onclick="toggleCard(${wi})">
+        <span class="week-badge ${phaseColors[w.phase]}">${w.num}</span>
+        <div class="week-info">
+          <div class="week-title">${w.title}</div>
+          <div class="week-subtitle">${w.subtitle}</div>
+        </div>
+        <div class="week-meta">
+          <span class="week-count" id="mc-${wi}">${done}/${w.tasks.length}</span>
+          <div class="mini-bar"><div class="mini-fill" id="mf-${wi}" style="width:${pct}%"></div></div>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="week-body">
+        <ul class="task-list">
+          ${w.tasks.map((t, ti) => {
+            const id = getTaskId(wi, ti);
+            const isDone = !!taskStates[id];
+            return `<li class="task">
+              <div class="task-check ${isDone ? 'checked' : ''}" id="chk-${id}" onclick="toggleTask(${wi},${ti})"></div>
+              <span class="task-text ${isDone ? 'done-text' : ''}" id="txt-${id}">${t.text}<span class="task-tag tag-${t.tag}">${tagLabels[t.tag]}</span></span>
+            </li>`;
+          }).join('')}
+        </ul>
+        <div class="note-box"><p><strong>⚡ Entregable clave:</strong> ${w.note}</p></div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+  updateGlobalProgress();
+}
+
+loadStates();
+renderWeeks();
+</script>
+</body>
+</html>
